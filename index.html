@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chania Campus - Student Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">✿</div>
+            <div>
+                <div class="brand-name">Student.</div>
+                <div class="brand-sub">Campus companion</div>
+            </div>
+        </div>
+
+        <div class="top-actions">
+            <div class="semester-chip" id="semesterChip">
+                ✦ Semester 1
+            </div>
+
+            <div class="menu-wrap">
+                <button class="menu-button" id="menuButton" aria-label="Buka menu">▦</button>
+                <div class="menu-popup" id="menuPopup"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main id="content"></main>
+
+    <!-- FLOATING BUTTON -->
+    <button class="fab" id="fab" aria-label="Tambah data">+</button>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-page="home">
+            <span>⌂</span>
+            Beranda
+        </button>
+
+        <button class="nav-btn" data-page="schedule">
+            <span>▦</span>
+            Jadwal
+        </button>
+
+        <button class="nav-btn" data-page="profile">
+            <span>♙</span>
+            Profil
+        </button>
+    </nav>
+
+    <!-- MODAL TAMBAH DATA -->
+    <div class="modal-bg" id="modalBg">
+        <div class="modal">
+            <h2>Tambah Data</h2>
+            <p>Lengkapi informasi yang ingin ditambahkan.</p>
+
+            <form id="addForm">
+                <div class="field">
+                    <label for="type">Jenis data</label>
+                    <select id="type">
+                        <option value="task">Tugas</option>
+                        <option value="subject">Mata Kuliah</option>
+                        <option value="activity">Kegiatan</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="itemName">Nama</label>
+                    <input id="itemName" required placeholder="Masukkan nama...">
+                </div>
+
+                <div class="field" id="dateWrap">
+                    <label for="itemDate">Tanggal pengumpulan</label>
+                    <input id="itemDate" type="date">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-cancel" id="cancel">
+                        Batal
+                    </button>
+                    <button class="btn btn-save" type="submit">
+                        Simpan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
